@@ -130,7 +130,7 @@
       justify-content: center;
       align-items: center;
       gap: 18px;
-      min-height: 80px;
+      min-height: 90px;
     }
     #yesBtn {
       background: #00e676;
@@ -143,7 +143,7 @@
       border-radius: 14px;
       cursor: pointer;
       box-shadow: 0 6px 20px rgba(0, 230, 118, 0.4);
-      transition: all 0.25s ease;
+      transition: all 0.2s ease;
     }
     #noBtn {
       background: #ff1744;
@@ -281,13 +281,12 @@
       </section>
     </div>
 
-    <!-- Interactive Will You Buy It Section -->
     <section class="decision-box">
       <h2>WILL YOU BUY ME THIS LAPTOP? 💻</h2>
       <p class="decision-sub" id="questionSub">Be honest... tap your answer below!</p>
       <div class="btn-group">
-        <button id="yesBtn" onclick="acceptLaptop()">YES! 🔥</button>
-        <button id="noBtn" onclick="growYes()">No</button>
+        <button id="yesBtn" type="button" onclick="acceptLaptop()">YES! 🔥</button>
+        <button id="noBtn" type="button" onclick="growYes()" onmouseover="growYes()">No</button>
       </div>
       <div id="celebrationMsg">🎉 LEGEND! Thank you for believing in my talent! Pick any laptop below! 👇</div>
     </section>
