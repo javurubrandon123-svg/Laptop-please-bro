@@ -1,293 +1,211 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DREAM LAPTOP MISSION</title>
-  <link href="https://googleapis.com" rel="stylesheet">
   <style>
-    :root {
-      --beast-blue: #00c3ff;
-      --beast-pink: #ff007f;
-      --dark-bg: #0b0e14;
-      --card-bg: #151a24;
-      --ig-gradient: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: var(--dark-bg);
-      color: #fff;
-      font-family: 'Poppins', sans-serif;
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
-    .ig-top-bar {
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; }
+    body { background: #0b0e14; color: #fff; line-height: 1.6; }
+    .ig-bar {
       height: 8px;
-      width: 100%;
-      background: var(--ig-gradient);
-      background-size: 200% 200%;
-      animation: gradientMove 4s ease infinite;
+      background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
     }
-    @keyframes gradientMove {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-    header {
-      text-align: center;
-      padding: 35px 20px 15px;
-      background: radial-gradient(circle at top, #13293d 0%, var(--dark-bg) 70%);
-    }
-    .beast-logo-wrapper {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-    }
-    .beast-title {
-      font-family: 'Anton', sans-serif;
-      font-size: 2.9rem;
-      letter-spacing: 3px;
+    header { text-align: center; padding: 30px 15px 15px; }
+    h1.beast-logo {
+      font-size: 2.5rem;
+      font-weight: 900;
       text-transform: uppercase;
-      text-shadow: 4px 4px 0px var(--beast-blue), -2px -2px 0px var(--beast-pink);
+      letter-spacing: 2px;
+      text-shadow: 3px 3px 0 #00c3ff, -2px -2px 0 #ff007f;
+      margin-top: 10px;
     }
-    .phone-badge {
+    .badge {
       display: inline-block;
-      background: rgba(0, 195, 255, 0.15);
-      border: 2px solid var(--beast-blue);
-      color: var(--beast-blue);
-      font-weight: 800;
-      font-size: 0.85rem;
+      margin-top: 10px;
       padding: 6px 16px;
+      border: 2px solid #00c3ff;
       border-radius: 50px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
+      color: #00c3ff;
+      font-weight: bold;
+      font-size: 0.85rem;
     }
-    .container { max-width: 1050px; margin: 0 auto; padding: 20px; }
-    .ig-border-box {
-      background: var(--ig-gradient);
+    .container { max-width: 960px; margin: 0 auto; padding: 15px; }
+    .ig-frame {
+      background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
       padding: 4px;
-      border-radius: 20px;
-      margin: 15px 0 35px;
-      box-shadow: 0 15px 35px rgba(220, 39, 67, 0.25);
+      border-radius: 18px;
+      margin-bottom: 30px;
     }
-    .story-card {
-      background: var(--card-bg);
-      border-radius: 17px;
-      padding: 30px 22px;
+    .story {
+      background: #151a24;
+      border-radius: 15px;
+      padding: 25px 20px;
       text-align: center;
     }
-    .ig-gradient-heading {
-      font-family: 'Anton', sans-serif;
-      font-size: 2.2rem;
-      letter-spacing: 1.5px;
-      background: var(--ig-gradient);
+    .story h2 {
+      font-size: 1.8rem;
+      margin-bottom: 12px;
+      background: linear-gradient(45deg, #f09433, #dc2743, #bc1888);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      margin-bottom: 14px;
-      text-transform: uppercase;
     }
-    .story-card p { font-size: 1.05rem; color: #e0e6ed; max-width: 780px; margin: 0 auto 16px; }
-    .highlight-text { color: #fff; font-weight: 800; border-bottom: 2px solid var(--beast-pink); }
-    .reasons-grid {
+    .story p { color: #dce3ec; margin-bottom: 14px; font-size: 1rem; }
+    .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 15px;
-      margin-top: 22px;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 18px;
       text-align: left;
     }
-    .reason-pill {
+    .pill {
       background: #1e2533;
-      border-left: 4px solid var(--beast-blue);
-      padding: 15px;
-      border-radius: 10px;
-      font-size: 0.95rem;
+      border-left: 4px solid #00c3ff;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
     }
-    .reason-pill strong { color: var(--beast-blue); display: block; margin-bottom: 4px; }
+    .pill b { color: #00c3ff; display: block; margin-bottom: 4px; }
 
-    /* Interactive Yes / No Box */
-    .decision-box {
+    /* YES / NO BOX */
+    .vote-box {
       background: #151a24;
-      border: 3px solid var(--beast-blue);
-      border-radius: 20px;
-      padding: 32px 20px;
+      border: 3px solid #00c3ff;
+      border-radius: 18px;
+      padding: 30px 15px;
       text-align: center;
-      margin: 30px 0 40px;
-      box-shadow: 0 10px 30px rgba(0, 195, 255, 0.2);
-      overflow: hidden;
+      margin-bottom: 35px;
     }
-    .decision-box h2 {
-      font-family: 'Anton', sans-serif;
-      font-size: 2.3rem;
-      letter-spacing: 1.5px;
-      margin-bottom: 10px;
-      text-transform: uppercase;
-    }
-    .decision-sub { color: #aeb8c4; margin-bottom: 22px; font-size: 1rem; }
-    .btn-group {
+    .vote-box h2 { font-size: 1.9rem; margin-bottom: 8px; }
+    .vote-sub { color: #aeb8c4; margin-bottom: 20px; }
+    .btn-row {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       align-items: center;
-      gap: 18px;
-      min-height: 90px;
+      gap: 16px;
     }
     #yesBtn {
       background: #00e676;
       color: #000;
-      font-family: 'Anton', sans-serif;
-      font-size: 1.4rem;
-      letter-spacing: 1.5px;
-      padding: 14px 36px;
+      font-weight: 900;
+      font-size: 22px;
+      padding: 14px 34px;
       border: none;
-      border-radius: 14px;
+      border-radius: 12px;
       cursor: pointer;
-      box-shadow: 0 6px 20px rgba(0, 230, 118, 0.4);
-      transition: all 0.2s ease;
     }
     #noBtn {
       background: #ff1744;
       color: #fff;
       font-weight: 800;
-      font-size: 1.1rem;
-      padding: 14px 28px;
+      font-size: 18px;
+      padding: 14px 26px;
       border: none;
-      border-radius: 14px;
+      border-radius: 12px;
       cursor: pointer;
-      transition: all 0.2s ease;
     }
-    #celebrationMsg {
+    #winMsg {
       display: none;
-      margin-top: 20px;
-      font-size: 1.3rem;
-      font-weight: 800;
+      margin-top: 18px;
       color: #00e676;
+      font-size: 1.2rem;
+      font-weight: bold;
     }
 
-    /* Laptop Cards */
-    .section-heading {
-      text-align: center;
-      font-family: 'Anton', sans-serif;
-      font-size: 2.2rem;
-      letter-spacing: 1.5px;
-      margin: 30px 0 20px;
-    }
-    .section-heading span { color: var(--beast-blue); }
-    .laptop-grid {
+    /* LAPTOP CARDS */
+    .cards {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 22px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
     }
-    .laptop-card {
-      background: var(--card-bg);
-      border-radius: 18px;
-      overflow: hidden;
+    .card {
+      background: #151a24;
       border: 2px solid #252e40;
-      transition: transform 0.25s ease, border-color 0.25s ease;
-      display: flex;
-      flex-direction: column;
+      border-radius: 15px;
+      padding: 18px;
+      text-align: center;
     }
-    .laptop-card:hover { transform: translateY(-6px); border-color: var(--beast-blue); }
-    .laptop-img-box { width: 100%; height: 185px; background: #10151f; }
-    .laptop-img-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .laptop-info { padding: 18px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
-    .brand-tag {
-      display: inline-block;
-      background: rgba(0, 195, 255, 0.15);
-      color: var(--beast-blue);
-      font-weight: 800;
-      font-size: 0.75rem;
-      padding: 4px 10px;
-      border-radius: 6px;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-      width: fit-content;
-    }
-    .laptop-info h3 { font-size: 1.2rem; margin-bottom: 8px; }
-    .laptop-info p { font-size: 0.9rem; color: #aeb8c4; margin-bottom: 16px; }
-    .btn-beast {
+    .card h3 { margin: 10px 0 8px; }
+    .card p { color: #aeb8c4; font-size: 0.9rem; margin-bottom: 15px; }
+    .link-btn {
       display: block;
-      width: 100%;
-      padding: 12px;
-      text-align: center;
-      background: var(--ig-gradient);
-      color: #fff;
-      font-weight: 800;
-      text-decoration: none;
+      padding: 11px;
       border-radius: 10px;
-      font-size: 0.9rem;
-      text-transform: uppercase;
-      letter-spacing: 1px;
+      background: linear-gradient(45deg, #f09433, #dc2743, #bc1888);
+      color: #fff;
+      font-weight: bold;
+      text-decoration: none;
     }
-    footer {
-      text-align: center;
-      padding: 35px 20px;
-      margin-top: 45px;
-      border-top: 1px solid #1f2736;
-      color: #8892a0;
-      font-size: 0.9rem;
-    }
+    footer { text-align: center; padding: 30px 15px; color: #8892a0; font-size: 0.85rem; }
   </style>
 </head>
 <body>
 
-  <div class="ig-top-bar"></div>
+  <div class="ig-bar"></div>
 
   <header>
-    <div class="beast-logo-wrapper">
-      <svg width="110" height="100" viewBox="0 0 120 110" xmlns="http://w3.org">
-        <circle cx="60" cy="55" r="48" fill="#0d1b2a" stroke="#00c3ff" stroke-width="4"/>
-        <path d="M35 38 L28 22 L46 30 Q60 25 74 30 L92 22 L85 38 Q95 52 88 70 L72 86 L60 92 L48 86 L32 70 Q25 52 35 38 Z" fill="#00c3ff" stroke="#fff" stroke-width="2.5"/>
-        <polygon points="42,48 54,53 44,56" fill="#0b0e14"/>
-        <polygon points="78,48 66,53 76,56" fill="#0b0e14"/>
-        <path d="M46 68 Q60 60 74 68 L68 80 Q60 75 52 80 Z" fill="#ff007f"/>
-        <polygon points="49,68 53,68 51,75" fill="#fff"/>
-        <polygon points="67,68 71,68 69,75" fill="#fff"/>
-        <polygon points="15,45 52,50 42,58 75,62 35,66 44,56" fill="#ff007f" stroke="#fff" stroke-width="1.5"/>
-      </svg>
-      <div class="beast-title">DREAM LAPTOP MISSION</div>
-      <div class="phone-badge">📱 100% Coded & Published From A Phone</div>
-    </div>
+    <svg width="100" height="90" viewBox="0 0 120 110">
+      <circle cx="60" cy="55" r="48" fill="#0d1b2a" stroke="#00c3ff" stroke-width="4"/>
+      <path d="M35 38 L28 22 L46 30 Q60 25 74 30 L92 22 L85 38 Q95 52 88 70 L72 86 L60 92 L48 86 L32 70 Q25 52 35 38 Z" fill="#00c3ff" stroke="#fff" stroke-width="2.5"/>
+      <polygon points="42,48 54,53 44,56" fill="#0b0e14"/>
+      <polygon points="78,48 66,53 76,56" fill="#0b0e14"/>
+      <path d="M46 68 Q60 60 74 68 L68 80 Q60 75 52 80 Z" fill="#ff007f"/>
+      <polygon points="15,45 52,50 42,58 75,62 35,66 44,56" fill="#ff007f" stroke="#fff" stroke-width="1.5"/>
+    </svg>
+    <h1 class="beast-logo">DREAM LAPTOP MISSION</h1>
+    <div class="badge">📱 100% Coded & Published From A Phone</div>
   </header>
 
-  <main class="container">
-    <div class="ig-border-box">
-      <section class="story-card">
-        <h1 class="ig-gradient-heading">BUILT ON A PHONE — READY FOR A LAPTOP</h1>
-        <p>
-          Everything you see on this page was <span class="highlight-text">coded, edited, and launched using just a smartphone</span>. I have the drive, creativity, and hunger to build—I just don't have the right hardware yet.
-        </p>
-        <p>
-          Getting a real laptop will allow me to <span class="highlight-text">fully exploit my talent</span>, stop being held back by a tiny screen, and turn my ideas into real websites, software, and digital projects at full speed.
-        </p>
-        <div class="reasons-grid">
-          <div class="reason-pill">
-            <strong>💻 Build Full Websites & Apps</strong>
-            Take my web development skills to a pro level with real coding tools instead of a tiny phone keyboard.
-          </div>
-          <div class="reason-pill">
-            <strong>🎬 Edit Videos & Design</strong>
-            Produce high-quality videos, thumbnails, and visual designs smoothly without lag.
-          </div>
-          <div class="reason-pill">
-            <strong>🚀 Launch Online Projects</strong>
-            Build digital products, manage stores, and turn my skills into real opportunities.
-          </div>
-          <div class="reason-pill">
-            <strong>🔥 Unlock My Full Talent</strong>
-            If I can build and launch a live site from a phone, imagine what I can create with a laptop.
-          </div>
+  <div class="container">
+    <div class="ig-frame">
+      <div class="story">
+        <h2>BUILT ON A PHONE — READY FOR A LAPTOP</h2>
+        <p>Everything on this website was <b>coded, edited, and launched using only a smartphone</b>. I have the creativity, drive, and passion—I just need a real laptop to <b>fully exploit my talent</b>.</p>
+        <div class="grid">
+          <div class="pill"><b>💻 Build Real Websites & Apps</b>Write full code and launch real software without fighting a tiny phone screen.</div>
+          <div class="pill"><b>🎬 Edit Videos & Design</b>Create smooth videos, graphics, and thumbnails with zero lag.</div>
+          <div class="pill"><b>🚀 Launch Online Projects</b>Build digital tools and businesses to turn my skills into real opportunities.</div>
+          <div class="pill"><b>🔥 Unlock Full Potential</b>If I built a live site from a phone, imagine what I can do with a laptop!</div>
         </div>
-      </section>
+      </div>
     </div>
 
-    <section class="decision-box">
+    <div class="vote-box">
       <h2>WILL YOU BUY ME THIS LAPTOP? 💻</h2>
-      <p class="decision-sub" id="questionSub">Be honest... tap your answer below!</p>
-      <div class="btn-group">
-        <button id="yesBtn" type="button" onclick="acceptLaptop()">YES! 🔥</button>
-        <button id="noBtn" type="button" onclick="growYes()" onmouseover="growYes()">No</button>
+      <p class="vote-sub" id="subText">Tap your answer below:</p>
+      <div class="btn-row">
+        <button id="yesBtn" type="button" onclick="this.innerText='AWESOME! 🙌💻'; document.getElementById('noBtn').style.display='none'; document.getElementById('winMsg').style.display='block';">YES! 🔥</button>
+        <button id="noBtn" type="button" onclick="var y=document.getElementById('yesBtn'); var s=parseInt(window.getComputedStyle(y).fontSize); y.style.fontSize=(s+12)+'px'; y.style.padding=(s)+'px '+(s*1.8)+'px'; this.innerText='Are you sure? 😭';">No</button>
       </div>
-      <div id="celebrationMsg">🎉 LEGEND! Thank you for believing in my talent! Pick any laptop below! 👇</div>
-    </section>
+      <div id="winMsg">🎉 LEGEND! Thank you for believing in my talent! Pick a laptop below 👇</div>
+    </div>
 
+    <div class="cards">
+      <div class="card">
+        <h3>Lenovo Laptops</h3>
+        <p>Legion & ThinkPad powerhouses built for coding and creative work.</p>
+        <a class="link-btn" href="https://lenovo.com" target="_blank">View Lenovo ↗</a>
+      </div>
+      <div class="card">
+        <h3>ASUS Laptops</h3>
+        <p>ROG & Zenbook laptops with fast graphics and vivid displays.</p>
+        <a class="link-btn" href="https://asus.com" target="_blank">View ASUS ↗</a>
+      </div>
+      <div class="card">
+        <h3>Dell Laptops</h3>
+        <p>XPS & Alienware machines built for developers and creators.</p>
+        <a class="link-btn" href="https://dell.com" target="_blank">View Dell ↗</a>
+      </div>
+      <div class="card">
+        <h3>HP Laptops</h3>
+        <p>Spectre & Omen performance laptops for heavy multitasking.</p>
+        <a class="link-btn" href="https://hp.com" target="_blank">View HP ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>100% Built on a Phone • Ready to exploit my talent & grow</footer>
+
+</body>
+</html>
