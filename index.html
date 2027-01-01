@@ -1,9 +1,9 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BEAST LAPTOP MISSION</title>
+  <title>DREAM LAPTOP MISSION</title>
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
@@ -13,22 +13,14 @@
       --card-bg: #151a24;
       --ig-gradient: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background-color: var(--dark-bg);
-      color: #ffffff;
+      background: var(--dark-bg);
+      color: #fff;
       font-family: 'Poppins', sans-serif;
       line-height: 1.6;
       overflow-x: hidden;
     }
-
-    /* Animated Instagram Gradient Top Bar */
     .ig-top-bar {
       height: 8px;
       width: 100%;
@@ -36,116 +28,74 @@
       background-size: 200% 200%;
       animation: gradientMove 4s ease infinite;
     }
-
     @keyframes gradientMove {
       0% { background-position: 0% 50%; }
       50% { background-position: 100% 50%; }
       100% { background-position: 0% 50%; }
     }
-
-    /* Header & MrBeast-Style Logo */
     header {
       text-align: center;
-      padding: 35px 20px 20px;
+      padding: 35px 20px 15px;
       background: radial-gradient(circle at top, #13293d 0%, var(--dark-bg) 70%);
     }
-
     .beast-logo-wrapper {
       display: inline-flex;
       flex-direction: column;
       align-items: center;
       gap: 10px;
-      margin-bottom: 15px;
     }
-
     .beast-title {
       font-family: 'Anton', sans-serif;
-      font-size: 3rem;
+      font-size: 2.9rem;
       letter-spacing: 3px;
       text-transform: uppercase;
-      color: #fff;
       text-shadow: 4px 4px 0px var(--beast-blue), -2px -2px 0px var(--beast-pink);
     }
-
-    /* Feastables Style Chocolate Badge */
-    .feastables-banner {
-      display: inline-flex;
-      align-items: center;
-      gap: 14px;
-      background: #4e2a1e;
-      border: 4px solid var(--beast-blue);
-      border-radius: 50px;
-      padding: 10px 26px;
-      margin: 15px auto;
-      box-shadow: 0 8px 20px rgba(0, 195, 255, 0.3);
-      transform: rotate(-1.5deg);
-    }
-
-    .feastables-text {
-      font-family: 'Anton', sans-serif;
-      font-size: 1.5rem;
-      letter-spacing: 2px;
-      color: #fff;
-      text-shadow: 2px 2px 0px #2b140d;
-    }
-
-    .feastables-sub {
-      font-size: 0.8rem;
+    .phone-badge {
+      display: inline-block;
+      background: rgba(0, 195, 255, 0.15);
+      border: 2px solid var(--beast-blue);
+      color: var(--beast-blue);
       font-weight: 800;
-      color: #ffd700;
+      font-size: 0.85rem;
+      padding: 6px 16px;
+      border-radius: 50px;
       text-transform: uppercase;
       letter-spacing: 1px;
     }
-
-    /* Main Container */
-    .container {
-      max-width: 1050px;
-      margin: 0 auto;
-      padding: 20px;
-    }
-
-    /* Instagram Gradient Border Card for Story/Body */
+    .container { max-width: 1050px; margin: 0 auto; padding: 20px; }
     .ig-border-box {
       background: var(--ig-gradient);
       padding: 4px;
       border-radius: 20px;
-      margin: 25px 0 40px;
+      margin: 15px 0 35px;
       box-shadow: 0 15px 35px rgba(220, 39, 67, 0.25);
     }
-
     .story-card {
       background: var(--card-bg);
       border-radius: 17px;
-      padding: 35px 25px;
+      padding: 30px 22px;
       text-align: center;
     }
-
     .ig-gradient-heading {
       font-family: 'Anton', sans-serif;
-      font-size: 2.3rem;
+      font-size: 2.2rem;
       letter-spacing: 1.5px;
       background: var(--ig-gradient);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      margin-bottom: 15px;
+      margin-bottom: 14px;
       text-transform: uppercase;
     }
-
-    .story-card p {
-      font-size: 1.05rem;
-      color: #e0e6ed;
-      max-width: 780px;
-      margin: 0 auto 20px;
-    }
-
+    .story-card p { font-size: 1.05rem; color: #e0e6ed; max-width: 780px; margin: 0 auto 16px; }
+    .highlight-text { color: #fff; font-weight: 800; border-bottom: 2px solid var(--beast-pink); }
     .reasons-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 15px;
-      margin-top: 25px;
+      margin-top: 22px;
       text-align: left;
     }
-
     .reason-pill {
       background: #1e2533;
       border-left: 4px solid var(--beast-blue);
@@ -153,34 +103,81 @@
       border-radius: 10px;
       font-size: 0.95rem;
     }
+    .reason-pill strong { color: var(--beast-blue); display: block; margin-bottom: 4px; }
 
-    .reason-pill strong {
-      color: var(--beast-blue);
-      display: block;
-      margin-bottom: 4px;
+    /* Interactive Yes / No Box */
+    .decision-box {
+      background: #151a24;
+      border: 3px solid var(--beast-blue);
+      border-radius: 20px;
+      padding: 32px 20px;
+      text-align: center;
+      margin: 30px 0 40px;
+      box-shadow: 0 10px 30px rgba(0, 195, 255, 0.2);
+      overflow: hidden;
+    }
+    .decision-box h2 {
+      font-family: 'Anton', sans-serif;
+      font-size: 2.3rem;
+      letter-spacing: 1.5px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+    .decision-sub { color: #aeb8c4; margin-bottom: 22px; font-size: 1rem; }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+      min-height: 80px;
+    }
+    #yesBtn {
+      background: #00e676;
+      color: #000;
+      font-family: 'Anton', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 1.5px;
+      padding: 14px 36px;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 230, 118, 0.4);
+      transition: all 0.25s ease;
+    }
+    #noBtn {
+      background: #ff1744;
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.1rem;
+      padding: 14px 28px;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    #celebrationMsg {
+      display: none;
+      margin-top: 20px;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #00e676;
     }
 
-    /* Section Title */
+    /* Laptop Cards */
     .section-heading {
       text-align: center;
       font-family: 'Anton', sans-serif;
       font-size: 2.2rem;
       letter-spacing: 1.5px;
       margin: 30px 0 20px;
-      color: #ffffff;
     }
-
-    .section-heading span {
-      color: var(--beast-blue);
-    }
-
-    /* Laptop & Feastables Cards Grid */
+    .section-heading span { color: var(--beast-blue); }
     .laptop-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 25px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 22px;
     }
-
     .laptop-card {
       background: var(--card-bg);
       border-radius: 18px;
@@ -190,34 +187,10 @@
       display: flex;
       flex-direction: column;
     }
-
-    .laptop-card:hover {
-      transform: translateY(-6px);
-      border-color: var(--beast-blue);
-    }
-
-    .laptop-img-box {
-      width: 100%;
-      height: 210px;
-      background: #10151f;
-      overflow: hidden;
-    }
-
-    .laptop-img-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .laptop-info {
-      padding: 20px;
-      flex-grow: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
+    .laptop-card:hover { transform: translateY(-6px); border-color: var(--beast-blue); }
+    .laptop-img-box { width: 100%; height: 185px; background: #10151f; }
+    .laptop-img-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .laptop-info { padding: 18px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
     .brand-tag {
       display: inline-block;
       background: rgba(0, 195, 255, 0.15);
@@ -230,18 +203,8 @@
       margin-bottom: 8px;
       width: fit-content;
     }
-
-    .laptop-info h3 {
-      font-size: 1.25rem;
-      margin-bottom: 8px;
-    }
-
-    .laptop-info p {
-      font-size: 0.9rem;
-      color: #aeb8c4;
-      margin-bottom: 18px;
-    }
-
+    .laptop-info h3 { font-size: 1.2rem; margin-bottom: 8px; }
+    .laptop-info p { font-size: 0.9rem; color: #aeb8c4; margin-bottom: 16px; }
     .btn-beast {
       display: block;
       width: 100%;
@@ -251,24 +214,15 @@
       color: #fff;
       font-weight: 800;
       text-decoration: none;
-      border: none;
       border-radius: 10px;
-      cursor: pointer;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       text-transform: uppercase;
       letter-spacing: 1px;
-      transition: opacity 0.2s;
     }
-
-    .btn-beast:hover {
-      opacity: 0.9;
-    }
-
-    /* Footer */
     footer {
       text-align: center;
       padding: 35px 20px;
-      margin-top: 50px;
+      margin-top: 45px;
       border-top: 1px solid #1f2736;
       color: #8892a0;
       font-size: 0.9rem;
@@ -281,76 +235,60 @@
 
   <header>
     <div class="beast-logo-wrapper">
-      <!-- Custom MrBeast-Style Blue Tiger + Pink Lightning SVG Logo -->
-      <svg width="115" height="105" viewBox="0 0 120 110" xmlns="http://w3.org">
+      <svg width="110" height="100" viewBox="0 0 120 110" xmlns="http://w3.org">
         <circle cx="60" cy="55" r="48" fill="#0d1b2a" stroke="#00c3ff" stroke-width="4"/>
-        <path d="M35 38 L28 22 L46 30 Q60 25 74 30 L92 22 L85 38 Q95 52 88 70 L72 86 L60 92 L48 86 L32 70 Q25 52 35 38 Z" fill="#00c3ff" stroke="#ffffff" stroke-width="2.5"/>
+        <path d="M35 38 L28 22 L46 30 Q60 25 74 30 L92 22 L85 38 Q95 52 88 70 L72 86 L60 92 L48 86 L32 70 Q25 52 35 38 Z" fill="#00c3ff" stroke="#fff" stroke-width="2.5"/>
         <polygon points="42,48 54,53 44,56" fill="#0b0e14"/>
         <polygon points="78,48 66,53 76,56" fill="#0b0e14"/>
         <path d="M46 68 Q60 60 74 68 L68 80 Q60 75 52 80 Z" fill="#ff007f"/>
-        <polygon points="49,68 53,68 51,75" fill="#ffffff"/>
-        <polygon points="67,68 71,68 69,75" fill="#ffffff"/>
-        <polygon points="15,45 52,50 42,58 75,62 35,66 44,56" fill="#ff007f" stroke="#ffffff" stroke-width="1.5"/>
+        <polygon points="49,68 53,68 51,75" fill="#fff"/>
+        <polygon points="67,68 71,68 69,75" fill="#fff"/>
+        <polygon points="15,45 52,50 42,58 75,62 35,66 44,56" fill="#ff007f" stroke="#fff" stroke-width="1.5"/>
       </svg>
-
-      <div class="beast-title">LAPTOP CHALLENGE</div>
-    </div>
-
-    <br />
-
-    <!-- Feastables Inspired Snack & Tech Banner -->
-    <div class="feastables-banner">
-      <div>
-        <div class="feastables-sub">⚡ FUELLED BY FEASTABLES ENERGY ⚡</div>
-        <div class="feastables-text">MRBEAST FEASTABLES × DREAM PC</div>
-      </div>
+      <div class="beast-title">DREAM LAPTOP MISSION</div>
+      <div class="phone-badge">📱 100% Coded & Published From A Phone</div>
     </div>
   </header>
 
   <main class="container">
-    <!-- Body Section with Instagram Gradient Frame -->
     <div class="ig-border-box">
       <section class="story-card">
-        <h1 class="ig-gradient-heading">WHY I DESPERATELY NEED THIS LAPTOP!</h1>
+        <h1 class="ig-gradient-heading">BUILT ON A PHONE — READY FOR A LAPTOP</h1>
         <p>
-          Right now, I am building websites, editing content, learning to code, and grinding every single day—all from a tiny phone screen! A real Windows powerhouse laptop isn't just a want for me; it is the exact tool I need to unlock my full potential, work 10x faster, and turn my big ideas into reality.
+          Everything you see on this page was <span class="highlight-text">coded, edited, and launched using just a smartphone</span>. I have the drive, creativity, and hunger to build—I just don't have the right hardware yet.
         </p>
-
+        <p>
+          Getting a real laptop will allow me to <span class="highlight-text">fully exploit my talent</span>, stop being held back by a tiny screen, and turn my ideas into real websites, software, and digital projects at full speed.
+        </p>
         <div class="reasons-grid">
           <div class="reason-pill">
-            <strong>💻 Coding & Web Dev</strong>
-            Building full websites and apps without fighting a tiny mobile keyboard.
+            <strong>💻 Build Full Websites & Apps</strong>
+            Take my web development skills to a pro level with real coding tools instead of a tiny phone keyboard.
           </div>
           <div class="reason-pill">
-            <strong>🎬 Video & 3D Creation</strong>
-            Rendering smooth edits, thumbnails, and animations without lag or crashes.
+            <strong>🎬 Edit Videos & Design</strong>
+            Produce high-quality videos, thumbnails, and visual designs smoothly without lag.
           </div>
           <div class="reason-pill">
-            <strong>🚀 Online Business</strong>
-            Running stores, managing designs, and launching real projects from anywhere.
+            <strong>🚀 Launch Online Projects</strong>
+            Build digital products, manage stores, and turn my skills into real opportunities.
           </div>
           <div class="reason-pill">
-            <strong>🍫 Feastables Level Grind</strong>
-            Working non-stop with maximum power, 32GB RAM speed, and zero excuses.
+            <strong>🔥 Unlock My Full Talent</strong>
+            If I can build and launch a live site from a phone, imagine what I can create with a laptop.
           </div>
         </div>
       </section>
     </div>
 
-    <!-- Top Non-Apple Laptop Brands & Feastables Showcase -->
-    <h2 class="section-heading">BEST NON-APPLE <span>LAPTOPS</span> IN THE WORLD</h2>
+    <!-- Interactive Will You Buy It Section -->
+    <section class="decision-box">
+      <h2>WILL YOU BUY ME THIS LAPTOP? 💻</h2>
+      <p class="decision-sub" id="questionSub">Be honest... tap your answer below!</p>
+      <div class="btn-group">
+        <button id="yesBtn" onclick="acceptLaptop()">YES! 🔥</button>
+        <button id="noBtn" onclick="growYes()">No</button>
+      </div>
+      <div id="celebrationMsg">🎉 LEGEND! Thank you for believing in my talent! Pick any laptop below! 👇</div>
+    </section>
 
-    <div class="laptop-grid">
-      <!-- Brand 1: Lenovo Legion -->
-      <div class="laptop-card">
-        <div class="laptop-img-box">
-          <img src="https://unsplash.com" alt="Lenovo Legion Gaming Laptop">
-        </div>
-        <div class="laptop-info">
-          <div>
-            <span class="brand-tag">Lenovo Legion</span>
-            <h3>Lenovo Legion Pro Series</h3>
-            <p>Insane cooling, NVIDIA RTX graphics, and desktop-level power for heavy coding, gaming, and video editing.</p>
-          </div>
-          <a class="btn-beast" href="https://lenovo.com" target="_blank" rel="noopener noreferrer">Explore Lenovo Legion ↗</a>
-        </div>
